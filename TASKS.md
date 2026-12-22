@@ -14,13 +14,13 @@
 
 ## Supply side
 - [ ] T07 Build power plant list: name, technology, capacity, location, commissioning year
-- [ ] T08 Hourly generation by technology (for later validation of the model)
+- [x] T08 Hourly generation by technology (for later validation of the model)
 - [ ] T09 Solar and wind capacity factor profiles for the relevant regions (e.g. La Guajira for wind)
 - [ ] T10 Hydro inflows / reservoir data, and how they relate to El Niño / La Niña years
 
 ## Grid and prices
 - [ ] T11 Transmission network: what topology data is public, and at which level of detail
-- [ ] T12 Hourly spot price (precio de bolsa) for validation
+- [x] T12 Hourly spot price (precio de bolsa) for validation
 
 ## Wrap-up
 - [ ] T13 Quality check notebook: plots of every clean dataset, summary of gaps and fixes

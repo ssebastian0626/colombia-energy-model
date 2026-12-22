@@ -36,3 +36,16 @@
 - Areas are distribution markets, not departments.
 - The areas sum to 98.6% of national demand on average (minimum 92.9%).
 - Gaps, left empty: Guaviare 231 h, Valle del Sibundoy 141, Bajo Putumayo 88, Ruitoque 15, Popayan-Purace 5, Caqueta 4.
+
+### data/clean/generation_hourly.csv
+- Built by `src/clean_generation.py` from `Gene` per plant, grouped by the fuel in XM's plant register. MW, 43,824 hours.
+- Check: sum over technologies equals XM's system total in every hour.
+- Known issues: 17 plant codes are not in the current register and are grouped as `unknown` (under 0.1% of energy). The register gives one fuel per plant, so dual-fuel plants show their current fuel. Very small and self-generation solar may not be metered here.
+
+### data/clean/price_hourly.csv
+- Built by `src/clean_price.py` from `PrecBolsNaci`. Nominal COP/MWh, no inflation correction. 43,824 hours, no gaps.
+
+### data/clean/hydro_daily.csv and reservoirs_daily.csv
+- Built by `src/clean_hydro.py` from `AporEner`, `AporEnerMediHist`, `VoluUtilDiarEner`, `CapaUtilDiarEner`. Daily (source resolution), MWh.
+- `inflow_share_of_mean` = inflow / XM's historical mean.
+- `reservoirs_daily.csv`: 24 reservoirs. Flags: `outside_0_1` where stored volume exceeds useful capacity or is below 0, `missing` where a value is absent. Values unchanged, nothing filled.

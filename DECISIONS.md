@@ -44,3 +44,17 @@ One entry per decision. Newest at the bottom.
 - Alternatives considered: absolute regional values; a split by department.
 - Why: the areas do not quite add up to the national figure, and XM publishes no department split.
 - Would change if: the network model needs a finer or different zoning (map areas to nodes in T11).
+
+### D06 Generation by technology
+- Task: T08
+- Chosen: sum per-plant series by fuel; cogeneration goes to its fuel (mostly bagasse, so `biomass`).
+- Alternatives considered: XM's system total (no technology split); keeping per-plant series.
+- Why: matches the system total exactly and is what model validation needs.
+- Would change if: unit-level validation is needed, or cogeneration should be its own class.
+
+### D07 Hydro data stays daily
+- Task: T10
+- Chosen: daily inflow and storage in energy units.
+- Alternatives considered: interpolating to hourly.
+- Why: XM publishes daily values; hourly values would be invented. The model can spread inflows evenly within a day.
+- Would change if: an hourly inflow source appears.
