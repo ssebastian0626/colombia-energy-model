@@ -1,7 +1,7 @@
 # Tasks: Phase 1, Data gathering and cleaning (Colombia)
 
 ## Setup
-- [ ] T01 Create repo structure: data/raw, data/clean, src/, notebooks/, data/SOURCES.md, DECISIONS.md, requirements.txt
+- [x] T01 Create repo structure: data/raw, data/clean, src/, notebooks/, data/SOURCES.md, DECISIONS.md, requirements.txt
 
 ## Source scouting
 - [ ] T02 Survey data sources and compare them in data/SOURCES.md. Candidates to check: XM (grid and market operator, incl. its public data API / Sinergox), UPME (planning, demand projections), SIEL, renewables.ninja, ERA5, IDEAM (hydrology), Global Energy Monitor / national plant registries. Note coverage, resolution, access, licence.
