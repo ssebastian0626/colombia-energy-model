@@ -4,8 +4,8 @@
 - [x] T01 Create repo structure: data/raw, data/clean, src/, notebooks/, data/SOURCES.md, DECISIONS.md, requirements.txt
 
 ## Source scouting
-- [ ] T02 Survey data sources and compare them in data/SOURCES.md. Candidates to check: XM (grid and market operator, incl. its public data API / Sinergox), UPME (planning, demand projections), SIEL, renewables.ninja, ERA5, IDEAM (hydrology), Global Energy Monitor / national plant registries. Note coverage, resolution, access, licence.
-- [ ] T03 Decide time resolution and study period (default proposal: hourly, recent 5 full years). Log the reasoning in DECISIONS.md.
+- [x] T02 Survey data sources and compare them in data/SOURCES.md. Candidates to check: XM (grid and market operator, incl. its public data API / Sinergox), UPME (planning, demand projections), SIEL, renewables.ninja, ERA5, IDEAM (hydrology), Global Energy Monitor / national plant registries. Note coverage, resolution, access, licence.
+- [x] T03 Decide time resolution and study period (default proposal: hourly, recent 5 full years). Log the reasoning in DECISIONS.md.
 
 ## Demand
 - [ ] T04 Download national hourly demand for the study period
