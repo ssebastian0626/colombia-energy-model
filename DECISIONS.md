@@ -30,3 +30,17 @@ One entry per decision. Newest at the bottom.
 - Alternatives considered: commit everything.
 - Why: the repository is public and XM's terms forbid redistribution without authorisation. Scripts rebuild the data.
 - Would change if: XM gives permission, or the repository becomes private.
+
+### D04 Demand definition
+- Task: T05
+- Chosen: `DemaCome` minus exports.
+- Alternatives considered: `DemaReal` (end users only), `DemaCome` including exports.
+- Why: generators must cover losses too, and this equals generation + imports - exports. It matches XM's daily system demand. Exports stay in a separate column.
+- Would change if: the model represents transmission losses itself (then use `DemaReal`) or Ecuador as a node.
+
+### D05 Regional demand
+- Task: T06
+- Chosen: use the market-area series as hourly shares, scaled to the national total.
+- Alternatives considered: absolute regional values; a split by department.
+- Why: the areas do not quite add up to the national figure, and XM publishes no department split.
+- Would change if: the network model needs a finer or different zoning (map areas to nodes in T11).

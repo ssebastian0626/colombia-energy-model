@@ -8,9 +8,9 @@
 - [x] T03 Decide time resolution and study period (default proposal: hourly, recent 5 full years). Log the reasoning in DECISIONS.md.
 
 ## Demand
-- [ ] T04 Download national hourly demand for the study period
-- [ ] T05 Clean demand: gaps, duplicates, outliers, time zone. Produce data/clean/demand_hourly.csv
-- [ ] T06 Check if regional demand split (by area or department) is available and usable
+- [x] T04 Download national hourly demand for the study period
+- [x] T05 Clean demand: gaps, duplicates, outliers, time zone. Produce data/clean/demand_hourly.csv
+- [x] T06 Check if regional demand split (by area or department) is available and usable
 
 ## Supply side
 - [ ] T07 Build power plant list: name, technology, capacity, location, commissioning year

@@ -14,3 +14,25 @@
 | Global Energy Monitor, Integrated Power Tracker | Plants with coordinates, status | Unit level | Download form on website | [CC BY 4.0](https://globalenergymonitor.org/projects/global-integrated-power-tracker/download-data/) | Locations for T07 |
 
 ## Datasets used
+
+### XM raw downloads
+- Source: XM API, `https://servapibi.xm.com.co`, endpoints `hourly`, `daily`, `lists`.
+- Licence: XM website terms; not redistributed (DECISIONS.md D03).
+- Downloaded: 2026-12-22 by `python src/download_xm.py` into `data/raw/xm/` (one gzipped JSON per metric and month).
+- Coverage: 2021-01 to 2025-12. Exchange series (`ImpoEner`, `ExpoEner`) omit days without exchange.
+- Known issues: XM can revise published values; cached months are not re-downloaded.
+
+### data/clean/demand_hourly.csv
+- Built by `src/clean_demand.py`. 43,824 hours, no gaps or duplicates.
+- `demand_mw` = `DemaCome` - `ExpoEner`: domestic demand including transmission losses (= generation + imports - exports).
+- `demand_real_mw` = `DemaReal` (end users, without those losses). `export_mw`, `import_mw`: international exchange.
+- Time: `timestamp_local` is the start of the hour; XM's period 1 is read as 00:00-01:00.
+- Checks: daily sums differ from XM's `DemaSIN` by 0.08% on average; 2 days differ by more than 1% (2022-05-13: -1.2%, 2024-09-17: -3.0%).
+- Flags: 570 hours `unusual` (more than 15% from the median of the same weekday-hour within +/-4 weeks), mostly holidays. Values unchanged.
+- Fill method: none needed. Missing exchange days are set to 0.
+
+### data/clean/demand_regional_hourly.csv
+- Built by `src/regional_demand.py` from `DemaCome` by commercialisation market (29 areas), regulated + unregulated.
+- Areas are distribution markets, not departments.
+- The areas sum to 98.6% of national demand on average (minimum 92.9%).
+- Gaps, left empty: Guaviare 231 h, Valle del Sibundoy 141, Bajo Putumayo 88, Ruitoque 15, Popayan-Purace 5, Caqueta 4.
