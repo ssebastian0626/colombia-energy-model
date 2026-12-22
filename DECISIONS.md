@@ -58,3 +58,17 @@ One entry per decision. Newest at the bottom.
 - Alternatives considered: interpolating to hourly.
 - Why: XM publishes daily values; hourly values would be invented. The model can spread inflows evenly within a day.
 - Would change if: an hourly inflow source appears.
+
+### D08 Weather data for capacity factors
+- Task: T09
+- Chosen: ERA5 from the NCAR archive on AWS, converted with simple, documented PV and turbine models.
+- Alternatives considered: renewables.ninja (needs an account, non-commercial licence); ARCO-ERA5 on Google (each hour is one global chunk, far too much to download).
+- Why: open licence, no key, and only the Colombia region has to be read.
+- Would change if: wind results matter for conclusions (then use a finer wind atlas to bias-correct, or compare with renewables.ninja).
+
+### D09 PV assumptions and sites
+- Task: T09
+- Chosen: DC/AC ratio 1.3 on a horizontal-panel model; representative points per region.
+- Alternatives considered: no oversizing (mean 0.17, well below measured); single-axis tracking; multiplying by a fitted factor.
+- Why: oversizing is standard practice and brings the mean close to XM's measured fleet. It was chosen with that comparison in view, so it is not an independent validation.
+- Would change if: plant coordinates and mounting types become available.

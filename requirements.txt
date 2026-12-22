@@ -4,3 +4,7 @@ matplotlib
 nbformat
 nbclient
 ipykernel
+h5py
+fsspec
+aiohttp
+numpy

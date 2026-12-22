@@ -49,3 +49,14 @@
 - Built by `src/clean_hydro.py` from `AporEner`, `AporEnerMediHist`, `VoluUtilDiarEner`, `CapaUtilDiarEner`. Daily (source resolution), MWh.
 - `inflow_share_of_mean` = inflow / XM's historical mean.
 - `reservoirs_daily.csv`: 24 reservoirs. Flags: `outside_0_1` where stored volume exceeds useful capacity or is below 0, `missing` where a value is absent. Values unchanged, nothing filled.
+
+### ERA5 raw downloads
+- Source: NSF NCAR ERA5 archive on AWS (`nsf-ncar-era5.s3.amazonaws.com`): 100 m wind (u, v), 2 m temperature, surface solar radiation downwards.
+- Licence: CC BY 4.0 / Copernicus licence; attribute ECMWF ERA5.
+- Downloaded: 2026-12-22 by `python src/download_era5.py`, box 4.25S-13N, 79W-66.75W, 0.25 deg hourly, 1.2 GB in `data/raw/era5/` (not committed: size).
+
+### data/clean/capacity_factors_hourly.csv
+- Built by `src/capacity_factors.py`. 7 solar and 3 wind sites (representative points, see the script), 0-1, 43,824 hours.
+- Solar: horizontal panels, performance ratio 0.86, temperature derate, DC/AC ratio 1.3. Wind: generic power curve (3 / 12 / 25 m/s), 10% losses, one grid cell per site.
+- Solar check against XM's metered fleet: annual means 0.21-0.22 modelled vs 0.21-0.25 measured; hourly correlation 0.96, daily 0.51. The model is low in the morning and afternoon (no tracking). The measured series is filtered to plant-days with 5-40% capacity factor.
+- Wind check is weak: only 3 small wind farms have metered output (roughly 0.4-0.65 in full years), and XM gives no capacity for them. ERA5 at 0.25 deg smooths coastal and terrain winds.
