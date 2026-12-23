@@ -8,4 +8,5 @@ data/raw/*
 data/clean/*
 !data/raw/.gitkeep
 !data/clean/.gitkeep
-!data/clean/enso_monthly.csv  # NOAA data, public domain
+# NOAA data, public domain
+!data/clean/enso_monthly.csv
