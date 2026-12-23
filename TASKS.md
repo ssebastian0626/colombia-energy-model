@@ -13,13 +13,13 @@
 - [x] T06 Check if regional demand split (by area or department) is available and usable
 
 ## Supply side
-- [ ] T07 Build power plant list: name, technology, capacity, location, commissioning year
+- [x] T07 Build power plant list: name, technology, capacity, location, commissioning year
 - [x] T08 Hourly generation by technology (for later validation of the model)
 - [x] T09 Solar and wind capacity factor profiles for the relevant regions (e.g. La Guajira for wind)
-- [ ] T10 Hydro inflows / reservoir data, and how they relate to El Niño / La Niña years
+- [x] T10 Hydro inflows / reservoir data, and how they relate to El Niño / La Niña years
 
 ## Grid and prices
-- [ ] T11 Transmission network: what topology data is public, and at which level of detail
+- [x] T11 Transmission network: what topology data is public, and at which level of detail
 - [x] T12 Hourly spot price (precio de bolsa) for validation
 
 ## Wrap-up

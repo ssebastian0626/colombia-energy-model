@@ -5,13 +5,15 @@
 | Source | What it offers | Coverage / resolution | Access | Licence / terms | Verdict |
 |---|---|---|---|---|---|
 | XM API (`servapibi.xm.com.co`) | Demand, generation per plant, spot price, inflows, reservoirs, plant list | Hourly and daily; sampled 2019 and 2024 | REST, no key, max 31 days per request | [XM website terms](https://www.xm.com.co/legales/terminos-legales-del-sitio-web): no reuse licence granted; reproduction and distribution need authorisation. `pydataxm` client is MIT (code only) | **Primary** for demand, generation, price, hydro |
-| Sinergox / Paratec / SiMEM (XM) | Dashboards, technical parameters of plants and grid, open-data portal | Varies | Web | Assume same as XM; not separately checked | Secondary; Paratec for T11 |
-| UPME | Demand projections, expansion plans | Annual / monthly | `www1.upme.gov.co` did not connect; `www.upme.gov.co` not yet allowed | Not checked | Pending; not needed for historical data |
+| Paratec (XM, `paratecbackend.xm.com.co`) | Plants with coordinates and capacity, thermal fuels, substations, lines | Current snapshot | Public JSON used by the website, no key; not a documented API | Assume same as XM; not separately checked | **Primary** for T07 and T11 |
+| Sinergox / SiMEM (XM) | Dashboards, open-data portal | Varies | Web | Assume same as XM | Not needed so far |
+| NOAA CPC | Oceanic Nino Index (ONI) | Monthly, 1950 onwards | Text file | US government data, public domain | **Primary** for El Nino / La Nina labels |
+| UPME (`www.upme.gov.co`) | Demand projections, expansion plans | Annual / monthly | Website reachable; documents not reviewed | Not checked | For future scenarios, not needed for historical data |
 | SIEL | Sector statistics | Not checked | Did not connect | Not checked | Unavailable |
 | renewables.ninja | Solar and wind capacity factors at any point | Hourly | 5 requests/day anonymous, 50/hour with free account ([docs](https://www.renewables.ninja/documentation)) | [CC BY-NC 4.0](https://renewables.ninja/about) | Option for T09, non-commercial only |
 | ERA5 (ARCO-ERA5 on Google Cloud) | Wind at 100 m, solar radiation, temperature | Hourly, 0.25°, 1940 to 2026 | Public bucket, no key | Copernicus licence, attribution required | **Primary** for T09 |
 | IDEAM | Hydrology and weather stations | Station level | Website loads; DHIME data portal failed over HTTPS | Not checked | Not needed: XM has inflows |
-| Global Energy Monitor, Integrated Power Tracker | Plants with coordinates, status | Unit level | Download form on website | [CC BY 4.0](https://globalenergymonitor.org/projects/global-integrated-power-tracker/download-data/) | Locations for T07 |
+| Global Energy Monitor, Integrated Power Tracker | Plants with coordinates, status | Unit level | Download needs a form with personal details | [CC BY 4.0](https://globalenergymonitor.org/projects/global-integrated-power-tracker/download-data/) | Not used (Paratec has coordinates); option to cross-check |
 
 ## Datasets used
 
@@ -60,3 +62,21 @@
 - Solar: horizontal panels, performance ratio 0.86, temperature derate, DC/AC ratio 1.3. Wind: generic power curve (3 / 12 / 25 m/s), 10% losses, one grid cell per site.
 - Solar check against XM's metered fleet: annual means 0.21-0.22 modelled vs 0.21-0.25 measured; hourly correlation 0.96, daily 0.51. The model is low in the morning and afternoon (no tracking). The measured series is filtered to plant-days with 5-40% capacity factor.
 - Wind check is weak: only 3 small wind farms have metered output (roughly 0.4-0.65 in full years), and XM gives no capacity for them. ERA5 at 0.25 deg smooths coastal and terrain winds.
+
+### data/clean/power_plants.csv
+- Built by `src/clean_plants.py` from Paratec (current snapshot, downloaded 2026-12-23, raw in `data/raw/paratec/`), with XM codes matched by name. 692 plants. Licence: as XM, not redistributed.
+- Capacity is net effective MW; `commissioning_date` is XM's commercial operation date.
+- Snapshot includes plants added after 2025 (flag `after_study_period`): filter by date for the study period.
+- Missing: coordinates for 123 plants (94 hydro, about 580 MW of hydro), dates for 94, XM code for some. Left empty.
+- Mismatch: solar in service by 2025-12-31 is 2,181 MW here but 1,659 MW in XM's `CapEfecNeta`; thermal 6,339 vs about 6,150 MW; hydro agrees within 0.3%.
+
+### data/clean/substations.csv and lines.csv
+- Built by `src/clean_network.py` from Paratec's transmission map (downloaded 2026-12-23): 444 substations, 812 lines (57.5 to 500 kV), current snapshot.
+- Line geometry is just the two endpoints. Length and current ratings are given; **resistance and reactance are not**.
+- Connectivity: 442 substations form one network, 2 are separate.
+
+### data/clean/enso_monthly.csv
+- Built by `src/enso.py` from NOAA's ONI (https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt, public domain, downloaded 2026-12-23).
+- Phase: ONI beyond +/-0.5 C for at least 5 consecutive 3-month seasons; season assigned to its middle month.
+- 2021-2025: La Nina 21 months, El Nino 11, neutral 28. Mean inflow as share of XM's historical mean: El Nino 0.69, neutral 1.05, La Nina 1.17. Correlation with ONI is strongest at a 2-4 month lag (-0.67 to -0.68).
+- Only one El Nino episode in the period, so this is not a robust statistic.

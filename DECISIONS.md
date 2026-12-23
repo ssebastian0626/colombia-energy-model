@@ -72,3 +72,24 @@ One entry per decision. Newest at the bottom.
 - Alternatives considered: no oversizing (mean 0.17, well below measured); single-axis tracking; multiplying by a fitted factor.
 - Why: oversizing is standard practice and brings the mean close to XM's measured fleet. It was chosen with that comparison in view, so it is not an independent validation.
 - Would change if: plant coordinates and mounting types become available.
+
+### D10 Plant list source
+- Task: T07
+- Chosen: Paratec, with fuels from its thermal table and XM codes matched by name.
+- Alternatives considered: XM's `ListadoRecursos` (no coordinates); Global Energy Monitor (form with personal details, project-level).
+- Why: official, unit-level, has coordinates, capacity and dates.
+- Would change if: locations are needed for the 123 plants without them (cross-check with Global Energy Monitor).
+
+### D11 Network data
+- Task: T11
+- Chosen: substations and lines as published, no estimated electrical parameters.
+- Alternatives considered: OpenStreetMap topology; filling R/X from standard line types now.
+- Why: estimates belong in the modelling phase. For a first model, a few zones with transfer limits is likely enough.
+- Would change if: a power flow is needed (assign PyPSA standard line types by voltage, or ask XM/UPME for parameters).
+
+### D12 El Nino / La Nina definition
+- Task: T10
+- Chosen: NOAA ONI with the 5-season rule.
+- Alternatives considered: inflow-based dry/wet labels; MEI index.
+- Why: standard, public, independent of the Colombian data it explains.
+- Would change if: scenarios need wet/dry years defined directly from inflows.
