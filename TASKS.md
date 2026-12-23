@@ -26,6 +26,9 @@
 - [x] T13 Quality check notebook: plots of every clean dataset, summary of gaps and fixes
 - [x] T14 Short summary in TASKS.md: what is ready for modelling, what is missing, suggested next phase
 
+## Phase 2
+- [x] P01 One-node hourly dispatch for 2021-2025, compared with observed generation and price (see MODEL.md)
+
 ## Blocked
 Nothing blocks the tasks above. Not reachable or not used: SIEL, `www1.upme.gov.co`, IDEAM DHIME (none needed so far).
 

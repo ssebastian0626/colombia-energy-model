@@ -6,7 +6,8 @@ import xm_api
 METRICS = [
     ("hourly", "DemaReal", "Sistema"), ("hourly", "DemaCome", "Sistema"),
     ("hourly", "DemaCome", "MercadoComercializacion"), ("hourly", "Gene", "Sistema"),
-    ("hourly", "Gene", "Recurso"), ("hourly", "PrecBolsNaci", "Sistema"),
+    ("hourly", "Gene", "Recurso"), ("hourly", "PrecOferDesp", "Recurso"), ("hourly", "DispoDeclarada", "Recurso"),
+    ("hourly", "PrecBolsNaci", "Sistema"),
     ("hourly", "ImpoEner", "Sistema"), ("hourly", "ExpoEner", "Sistema"),
     ("daily", "DemaSIN", "Sistema"), ("daily", "AporEner", "Sistema"),
     ("daily", "AporEnerMediHist", "Sistema"), ("daily", "VoluUtilDiarEner", "Sistema"),

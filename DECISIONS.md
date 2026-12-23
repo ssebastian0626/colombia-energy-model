@@ -93,3 +93,10 @@ One entry per decision. Newest at the bottom.
 - Alternatives considered: inflow-based dry/wet labels; MEI index.
 - Why: standard, public, independent of the Colombian data it explains.
 - Would change if: scenarios need wet/dry years defined directly from inflows.
+
+### D13 One-node dispatch design
+- Task: Phase 2 (requested after T14; replaces "no optimisation yet" in CLAUDE.md for `src/model/`)
+- Chosen: single bus, offer prices and declared availability for thermal, one hydro reservoir, solar, wind and small plants fixed at observed output; two inflow cases.
+- Alternatives considered: assumed fuel costs and heat rates; modelling solar from capacity factors; only calibrated inflows.
+- Why: uses market data instead of assumptions, and isolates the hydro-thermal trade-off. Showing both inflow cases keeps the calibration visible.
+- Would change if: scenarios need new solar and wind (then use capacity factors and costs).
