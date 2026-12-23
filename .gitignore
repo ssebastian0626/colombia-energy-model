@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# XM-derived data: not redistributable (DECISIONS.md D03). Rebuild with src/.
+data/raw/*
+data/clean/*
+!data/raw/.gitkeep
+!data/clean/.gitkeep
+# NOAA data, public domain
+!data/clean/enso_monthly.csv
+data/results/
