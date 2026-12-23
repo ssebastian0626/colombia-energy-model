@@ -23,8 +23,32 @@
 - [x] T12 Hourly spot price (precio de bolsa) for validation
 
 ## Wrap-up
-- [ ] T13 Quality check notebook: plots of every clean dataset, summary of gaps and fixes
-- [ ] T14 Short summary in TASKS.md: what is ready for modelling, what is missing, suggested next phase
+- [x] T13 Quality check notebook: plots of every clean dataset, summary of gaps and fixes
+- [x] T14 Short summary in TASKS.md: what is ready for modelling, what is missing, suggested next phase
 
 ## Blocked
-(none yet)
+Nothing blocks the tasks above. Not reachable or not used: SIEL, `www1.upme.gov.co`, IDEAM DHIME (none needed so far).
+
+## Summary (T14, 2026-12-23)
+
+**Ready for modelling (2021-2025)**
+- Hourly: national demand, demand by 29 market areas, generation by technology, spot price, solar (7 sites) and wind (3 sites) capacity factors.
+- Daily: hydro inflows and storage, national and for 24 reservoirs. Monthly: El Nino / La Nina labels.
+- Snapshot: 692 power plants; 444 substations and 812 lines.
+
+**Missing before an optimisation model**
+- Costs: fuel prices, thermal heat rates, investment and O&M costs.
+- Hydro links: which plant draws from which reservoir, run-of-river vs storage, turbine conversion factors, inflow per plant.
+- Grid: line resistance/reactance, or zone-to-zone transfer limits.
+- Ecuador exchange capacity; demand projections (UPME) for future scenarios.
+
+**Weak points to check**
+- Wind profiles are barely validated (3 small wind farms).
+- Solar capacity in Paratec (2,181 MW by end 2025) differs from XM's effective capacity (1,659 MW).
+- 123 plants have no coordinates; 7 solar sites are representative points, not plant locations.
+
+**Suggested next phase**
+1. One-node PyPSA model for one year, hydro as a single reservoir, dispatch only; compare with `generation_hourly.csv` and `price_hourly.csv`.
+2. Add fuel prices and heat rates, then an El Nino year against a La Nina year.
+3. Split into a few zones with transfer limits.
+4. Capacity expansion scenarios.

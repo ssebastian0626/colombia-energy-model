@@ -28,7 +28,7 @@
 - Built by `src/clean_demand.py`. 43,824 hours, no gaps or duplicates.
 - `demand_mw` = `DemaCome` - `ExpoEner`: domestic demand including transmission losses (= generation + imports - exports).
 - `demand_real_mw` = `DemaReal` (end users, without those losses). `export_mw`, `import_mw`: international exchange.
-- Time: `timestamp_local` is the start of the hour; XM's period 1 is read as 00:00-01:00.
+- Time: `timestamp_local` is the start of the hour; XM's period 1 is read as 00:00-01:00 (measured solar lines up with the ERA5 model under this reading).
 - Checks: daily sums differ from XM's `DemaSIN` by 0.08% on average; 2 days differ by more than 1% (2022-05-13: -1.2%, 2024-09-17: -3.0%).
 - Flags: 570 hours `unusual` (more than 15% from the median of the same weekday-hour within +/-4 weeks), mostly holidays. Values unchanged.
 - Fill method: none needed. Missing exchange days are set to 0.
